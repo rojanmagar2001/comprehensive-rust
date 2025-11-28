@@ -5,6 +5,7 @@ pub fn execute_user_defined_types() {
     type_aliases();
     constants();
     statics();
+    exercise();
 }
 
 fn named_structs() {
@@ -135,5 +136,94 @@ fn statics() {
 fn exercise() {
     // An event in the elevator system that controller must react to.
     #[derive(Debug)]
-    enum Event {}
+    enum Event {
+        /// A button was pressed.
+        ButtonPressed(Button),
+
+        /// The car has arrived at the given floor.
+        CarArrived(Floor),
+
+        /// The car's doors have opened.
+        CarDoorOpened,
+
+        /// The car's doors have opened.
+        CardDoorClosed,
+    }
+
+    /// A floor is represented as an integer.
+    type Floor = i32;
+
+    /// A direction of travel.
+    #[derive(Debug)]
+    enum Direction {
+        Up,
+        Down,
+    }
+
+    /// A user-accessible button.
+    #[derive(Debug)]
+    enum Button {
+        /// A button in the elevator lobby on the given floor.
+        LobbyCall(Direction, Floor),
+
+        /// A floor button within the car.
+        CarFloor(Floor),
+    }
+
+    /// The car has arrived on the given floor
+    fn car_arrived(floor: i32) -> Event {
+        Event::CarArrived(floor)
+    }
+
+    /// The car doors have opened.
+    fn car_door_opened() -> Event {
+        Event::CarDoorOpened
+    }
+
+    /// The card doors have closed.
+    fn car_door_closed() -> Event {
+        Event::CardDoorClosed
+    }
+
+    /// A directional button was pressed in an elevator lobby
+
+    fn execute() {}
+
+    execute();
+
+    let peter = Person::new(String::from("Peter"), 29);
+    println!("{}", peter);
+}
+
+#[derive(Debug)]
+struct Person {
+    name: String,
+    age: u8,
+    sleeping: bool,
+}
+
+impl Person {
+    pub fn new(name: String, age: u8) -> Self {
+        Self {
+            name,
+            age,
+            sleeping: false,
+        }
+    }
+}
+
+impl Person {
+    pub fn sleeps(&mut self) {
+        self.sleeping = false;
+    }
+}
+
+impl std::fmt::Display for Person {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            f,
+            "Name: {}, Age: {}, Sleeping: {}",
+            self.name, self.age, self.sleeping
+        )
+    }
 }

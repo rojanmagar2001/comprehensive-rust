@@ -48,10 +48,14 @@ fn strings() {
     println!("s3: {s3}");
 }
 
+// reference, pointer
+// borrowing, ownership
 fn reference_validity() {
+    // let x: i32;
+    // RAII -> Resources Acquisation is initialization
     let x_ref = {
-        let _x = 10;
-        // &_x // shows warning of this variable doesn't live long enough
+        let x = 10;
+        x // shows warning of this variable doesn't live long enough
     };
     dbg!(x_ref);
 }
@@ -91,4 +95,3 @@ fn execute_geometry() {
     normalize(&mut v);
     println!("Magnitude of {v:?} after normalization: {} ", magnitude(&v));
 }
-
